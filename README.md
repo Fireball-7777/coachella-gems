@@ -4,7 +4,7 @@
 
 An illustrated field guide to car views, tucked-away lounges, desert walks and other outings around the Coachella Valley.
 
-Tap a pin for directions, coordinates, sources and practical details. Use the compass to read the elevation key. On narrow screens, open **Filters** to choose a category or show new places. Drag to pan, pinch or scroll to zoom, and use the middle map control to fit the valley. Keyboard controls include +, −, 0, arrow keys and Escape.
+Tap a pin for directions, coordinates, sources and practical details. Use the compass to read the elevation key. Search by place or city using the magnifier below the compass. Choose a category from the side toolbar or open the filter button on smaller screens. Select the same category again to see all places. Drag to pan, pinch or scroll to zoom, and use the middle map control to fit the valley. Keyboard controls include +, −, 0, arrow keys and Escape.
 
 ## How to read the map
 
@@ -22,4 +22,4 @@ Daytime imagery cannot establish the view from a particular seat at night. Check
 
 ## Local use
 
-Open `index.html` in a modern browser. The map is self-contained and requires no build step, API keys or third-party JavaScript. External destinations require a connection.
+Keep `index.html` and `wordmark.png` together and open the HTML file in a modern browser. The map requires no build step, API keys or third-party JavaScript. External destinations require a connection.
