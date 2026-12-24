@@ -32,7 +32,7 @@ body,main{background-color:var(--sand)}
  }
 }
 #frame{position:absolute;inset:0;overflow:clip;touch-action:none;overscroll-behavior:contain;cursor:grab;user-select:none;-webkit-user-select:none}
-#frame.pan{cursor:grabbing}#scene{width:100%;height:100%;position:relative;transform-origin:0 0;background:var(--land)}
+#frame.pan{cursor:grabbing}#scene{width:100%;height:100%;position:relative;transform-origin:0 0}
 #art,#leaders{position:absolute;inset:0;height:100%;width:100%;pointer-events:none}#leaders{color:#635b50}
 .city,.highway,.point,.spot,.mountains{position:absolute;pointer-events:none;white-space:nowrap;transform-origin:0 0;transform:scale(var(--inverse,1)) translate(-50%,-50%)}
 .city{font-size:var(--label);font-weight:650;letter-spacing:.06em;color:#3e433f;text-align:center;line-height:1.15;text-shadow:0 0 3px #fff,0 0 6px #fff}
@@ -186,7 +186,6 @@ h1{filter:drop-shadow(0 0 1px #fff9ebd9) drop-shadow(0 1px 4px #fff9eb8f)}
 #labels{--label:16px}
 #labels>div{scale:var(--text-scale,1)}
 #labels .water{font:italic 16px Georgia,serif;color:#386a69;letter-spacing:.08em;text-shadow:0 1px 3px #ceede6}
-#scene.tall #art{top:-67.039106%;height:234.078212%}
 .sunmark{display:flex;align-items:center;flex-direction:column;justify-content:center;position:absolute;z-index:2;pointer-events:none;user-select:none;gap:2px;font-weight:600;font-size:12px;letter-spacing:.02em;color:#724529;line-height:1.14;text-shadow:0 0 3px #fff9ee,0 1px 4px #fff7df;transform:translate(-50%,-50%)}
 .sunmark svg{height:29px;width:29px;overflow:visible;stroke:#8f4e27;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;fill:none;filter:drop-shadow(0 0 2px #fffcf2)}
 .sunmark circle{fill:#ffd58b;stroke-width:1.45}
@@ -482,12 +481,13 @@ label.planRow{cursor:pointer}
 <div id="frame" role="region" aria-label="Schematic map of Coachella Valley">
 <div class="sunmark" id="west"><svg aria-hidden="true" viewBox="0 0 32 32"><circle cx="16" cy="16" r="7.8"/><g><path d="M16 6V0m-3 3 3-3 3 3M16 27v3M5 16H2m25 0h3M8 8 6 6m18 2 2-2M8 24l-2 2m18-2 2 2"/></g></svg>Sunset</div>
 <div class="sunmark" id="east"><svg aria-hidden="true" viewBox="0 0 32 32"><circle cx="16" cy="16" r="7.8"/><g><path d="M16 6V0m-3 3 3-3 3 3M16 27v3M5 16H2m25 0h3M8 8 6 6m18 2 2-2M8 24l-2 2m18-2 2 2"/></g></svg>Sunrise</div>
-<div id="elastic"><div id="scene">
+<div id="elastic">
 <svg id="art" viewBox="0 0 1260 680" preserveAspectRatio="none" aria-hidden="true">
 
 <g id="terrain"></g><g id="routes" fill="none" stroke-linejoin="round" stroke-linecap="round"></g>
 </svg>
-<svg id="leaders" preserveAspectRatio="none" aria-hidden="true"></svg><div id="labels"></div><div id="markers"></div>
+<svg id="leaders" preserveAspectRatio="none" aria-hidden="true"></svg>
+<div id="scene"><div id="labels"></div><div id="markers"></div>
 </div></div>
 </div>
 <button class="north" aria-label="Elevation key and map credits" aria-expanded="false" aria-controls="key" title="Elevation key">N<svg viewBox="0 0 24 37"><path d="M12 2 2 33 12 26 22 33Z" stroke="currentColor" fill="var(--paper)" stroke-width="1.6"/><path d="M12 2 2 33 12 26Z" fill="currentColor"/></svg><span></span></button>
@@ -6749,7 +6749,8 @@ const locate=(el,a)=>{const [x,y]=pos(a);el.style.left=(portrait?(x+80)/7.2:x/12
 // Starting close up keeps each pin on the same side of its neighbors as the
 // valley shrinks. Interpolate the cached offsets during wheel and touch gestures.
 let lastLayout='',pinLevels;
-const scaleSteps=32;
+const maxZoom=64;
+const scaleSteps=64;
 function solveLevels(visible,sx,sy){
  const townsToLabel=Array.from(labels.querySelectorAll('.city'),el=>({
   x:el.mapX-(portrait?80:0)*sx,y:parseFloat(el.style.top)*mapHeight/100-(portrait?56:0)*sy,
@@ -6759,7 +6760,9 @@ function solveLevels(visible,sx,sy){
  const count=visible.length*2,points=new Float64Array(count);
  for(let step=scaleSteps;step>=0;step--){
   const z=maxZoom**(step/scaleSteps),size=pinSize(z);
-  const gap=Math.max(size+6,Math.min(42,size*1.23));
+  // Keep the overview compact. Beyond 2× give even co-located pins
+  // another 16 CSS pixels of clear space per doubling of the map scale.
+  const gap=Math.max(size+6,Math.min(42,size*1.23))+16*Math.max(0,Math.log2(z)-1);
   const next=levels[step+1],offset=new Float64Array(count);
   const bias=.14*Math.min(1,(home/z)**1.9);
   for(let i=0;i<count;i+=2){
@@ -6825,8 +6828,6 @@ function spreadPins(z,size){
   item.x=item.ax+a[j]+(b[j]-a[j])*blend;
   item.y=item.ay+a[j+1]+(b[j+1]-a[j+1])*blend;
  }
- const leaders=$('#leaders');
- leaders.setAttribute('viewBox','0 0 '+mapWidth*z+' '+mapHeight*z);
  for(const item of visible){
   const {el,line,ax,ay,x,y}=item;
   el.style.left=x+'px';el.style.top=y+'px';
@@ -6837,30 +6838,28 @@ function spreadPins(z,size){
   line.firstElementChild.setAttribute('d','M0 0L'+(x-ax)+' '+(y-ay));
  }
  // Keep dense downtown groups legible. A selected pin always shows its exact anchor.
- scene.style.setProperty('--lines',Math.min(.84,Math.max(0,(z/home-1.1)*1.55)));
- scene.style.setProperty('--detail',Math.min(.76,Math.max(0,(z/home-1.02)*.86)));
+ leaders.style.setProperty('--lines',Math.min(.84,Math.max(0,(z/home-1.1)*1.55)));
+ art.style.setProperty('--detail',Math.min(.76,Math.max(0,(z/home-1.02)*.86)));
 }
 
 
+const art=$('#art'),leaders=$('#leaders');
 function landscape(){
- const geo=maps[+portrait],box=portrait?'-80 -56 720 716':'0 0 1260 680';
- scene.classList.toggle('tall',portrait);
- $('#art').setAttribute('viewBox',portrait?'-80 -536 720 1676':box);
- $('#leaders').setAttribute('viewBox',box);
+ const geo=maps[+portrait];
  const shades=['#f5f0e4','#abceca','#f2ead9','#ebddc7','#e5ceb5','#dbbfa8','#c9aea0','#bda299','#af938d'];
  $('#terrain').innerHTML=geo.layers.map((layer,i)=>'<path d="'+layer[3]+'" fill-rule="evenodd" fill="'+shades[i]+'"/>').join('');
  // Draw the road casings together, then the centerlines, so intersections have no seams.
  const line=(d,cls)=>'<path class="'+cls+'" d="'+d+'"/>';
  $('#routes').innerHTML=line(geo.details,'secondary')+line(geo.roads.join(''),'casing')+
   line(geo.roads.slice(1).join(''),'state')+line(geo.roads[0],'freeway');
- labels.replaceChildren();$('#leaders').replaceChildren();
+ labels.replaceChildren();leaders.replaceChildren();
  for(const item of items){
   const {el,p}=item;
   item.anchor=geo.anchors[p.id];
   item.spread=pos(positions[p.id]);
   const g=document.createElementNS('http://www.w3.org/2000/svg','g');
   g.innerHTML='<path stroke="currentColor" opacity=".53" fill="none" stroke-width="1"/><circle r="1.85" fill="currentColor"/>';
-  g.style.display=el.hidden?'none':'';$('#leaders').append(g);item.line=g;
+  g.style.display=el.hidden?'none':'';leaders.append(g);item.line=g;
  }
  lastLayout='';
  function place(cls,html,a){const el=document.createElement('div');el.className=cls;el.innerHTML=html;locate(el,a);el.mapX=parseFloat(el.style.left)*mapWidth/100;labels.append(el);return el}
@@ -7212,7 +7211,7 @@ el.onclick=e=>{if(ignoreClick&&e.detail)return;if(active===item&&locked){hide();
 markers.append(el);return item
 });
 function filterMap(){
- hide();
+ stop();hide();
  lastLayout='';
  for(const {p,el,line} of items){
   el.hidden=!matches(p,prefs);
@@ -7276,7 +7275,6 @@ north.onclick=()=>{const open=key.hidden;hide();dismiss();key.hidden=!open;north
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#tools,#lookup,#key,.north'))dismiss()});
 
 let tx=0,ty=0,raf=0,target=1,W=0,H=0,base=1,mapWidth=0,mapHeight=0,home=1;
-const maxZoom=8;
 function boundY(y,z){
  const gap=H-mapHeight*z;
  if(!portrait)return clamp(y,gap,0);
@@ -7296,7 +7294,11 @@ const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 function render(z,x,y){
  zoom=clamp(z,1,maxZoom);
  tx=boundX(x,zoom);ty=boundY(y,zoom);
- // Resize the vector viewport, never magnify an already composited bitmap.
+ // Keep both SVG surfaces screen-sized even at 64×. The terrain uses
+ // illustration units and the pin connectors use unscaled CSS pixels.
+ const ux=(portrait?720:1260)/(mapWidth*zoom),uy=(portrait?716:680)/(mapHeight*zoom);
+ art.setAttribute('viewBox',[-tx*ux-(portrait?80:0),-ty*uy-(portrait?56:0),W*ux,H*uy].join(' '));
+ leaders.setAttribute('viewBox',[-tx,-ty,W,H].join(' '));
  scene.style.transform='translate('+tx+'px,'+ty+'px)';
  scene.style.width=mapWidth*zoom+'px';scene.style.height=mapHeight*zoom+'px';
  const size=pinSize(zoom);
@@ -7327,7 +7329,7 @@ function bump(){
 }
 function stop(){
  stretch(0);
- cancelAnimationFrame(raf);raf=0;target=zoom;controls();
+ cancelAnimationFrame(raf);raf=0;flight=null;target=zoom;controls();
 }
 function resize(){
  displayTown();
@@ -7367,7 +7369,7 @@ function tick(now){
  raf=f<1?requestAnimationFrame(tick):0;
  if(!raf&&flight.bounce)bump();
 }
-function fly(goal,cx=W/2,cy=H/2,fit=false){
+function fly(goal,cx=W/2,cy=H/2,fit=false,focus=null){
  dismiss();hide();
  if(goal<1&&target===1&&!fit){
   if(raf)flight.bounce=true;else bump();
@@ -7375,13 +7377,17 @@ function fly(goal,cx=W/2,cy=H/2,fit=false){
  }
  if(goal>1)stretch(0);
  target=clamp(goal,1,maxZoom);controls();
- const dx=fit?overviewX():boundX(cx-(cx-tx)*target/zoom,target);
- const dy=fit?(H-mapHeight)/2:boundY(cy-(cy-ty)*target/zoom,target);
+ const dx=fit?overviewX():boundX(focus?W/2-focus.ax*target/zoom:cx-(cx-tx)*target/zoom,target);
+ const dy=fit?(H-mapHeight)/2:boundY(focus?H/2-focus.ay*target/zoom:cy-(cy-ty)*target/zoom,target);
  const now=performance.now();
- flight={z:zoom,x:tx,y:ty,dx,dy,start:raf?Math.max(flight.start,now-16):now};
+ flight={z:zoom,x:tx,y:ty,dx,dy,focus,start:raf?Math.max(flight.start,now-16):now};
  if(!raf)raf=requestAnimationFrame(tick);
 }
-$('#in').onclick=()=>fly(target*1.32);$('#out').onclick=()=>fly(target/1.32,W/2,H/2,target>1&&target<=1.32);$('#reset').onclick=()=>fly(1,W/2,H/2,true);
+// The first step can hit a map edge before the selection reaches the center.
+// Keep aiming at the same location until the user pans or switches targets.
+$('#in').onclick=()=>fly(target*1.32,W/2,H/2,false,locked?active:flight?.focus);
+$('#out').onclick=()=>fly(target/1.32,W/2,H/2,target>1&&target<=1.32);
+$('#reset').onclick=()=>fly(1,W/2,H/2,true);
 frame.addEventListener('wheel',e=>{
  if(e.ctrlKey||e.metaKey||!e.deltaY)return;
  e.preventDefault();const r=frame.getBoundingClientRect();
@@ -7447,7 +7453,7 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Escape'){if(!lookup.hidden)find.focus();closeCard();dismiss()}
  if(e.key==='Tab'&&active&&!locked&&document.activeElement===active.el)hide();
  if(lookup.contains(e.target)||e.target.matches('select,input')||e.ctrlKey||e.metaKey||e.altKey)return;
- if(e.key==='+'||e.key==='=')fly(target*1.32);
+ if(e.key==='+'||e.key==='=')$('#in').click();
  if(e.key==='-')$('#out').click();
  if(e.key==='0')fly(1,W/2,H/2,true);
  if(e.key.startsWith('Arrow')&&(zoom>1||portrait)&&!card.contains(e.target)){
