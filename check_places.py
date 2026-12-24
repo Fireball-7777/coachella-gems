@@ -1,4 +1,5 @@
 """Validate the public data embedded in the standalone map. Uses only Python's standard library."""
+from datetime import date
 from pathlib import Path
 import json
 from urllib.parse import urlparse
@@ -20,6 +21,8 @@ assert all(set(m["anchors"]) == ids for m in maps)
 assert next(iter(towns)) == "Indio"
 for p in places:
     key = p["id"]
+    if "until" in p:
+        assert date.fromisoformat(p["until"]).isoformat() == p["until"], key
     assert p["cat"] in {"Views", "Hidden", "Experiences", "Free", "Walks", "Tennis"}, key
     assert all(p[field].strip() for field in ("name", "city", "via", "tip", "cost")), key
     assert 33.4 <= p["lat"] <= 34.12 and -116.68 <= p["lng"] <= -115.75, key

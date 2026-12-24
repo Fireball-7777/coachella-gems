@@ -10,6 +10,8 @@ Search by place or city using the magnifier below the compass. Choose a category
 
 **Tennis** is off by default. Choose the tennis ball to see one pin per venue. The pin targets the approach, gate or parking area. Cards explain how to get on court, including guest bookings and lessons. Search for free tennis or night tennis to narrow the results. Searching for golf finds the golf dates in **Experiences**.
 
+Search **east dates** for date ideas in Indio, La Quinta and Coachella. Limited-run shows include the performance dates on the card.
+
 ## How to read the map
 
 The map compresses the edges of the valley to make room for crowded areas. At a distance, nearby pins spread out for easier selection. Select a pin or zoom in to see a line to its geographic anchor when it sits away from the location. **Directions** opens a driving route from a central point in the selected town. Use the pin icon to open just the destination. Travel times and miles are saved route estimates, excluding live traffic. Parking, weather and road closures can affect the actual trip.
@@ -34,6 +36,8 @@ Daytime imagery cannot establish the view from a particular seat at night. Check
 Add a record to the place data in `index.html`. Give it a unique ID, name, city, category, destination coordinates and optional Street View link. Add the corresponding portrait and landscape positions and geographic anchors. Keep the main view selective. Use Tennis only for a confirmed public court or a documented way for nonmembers to play. Leave out resident-only courts and school facilities without a public program. Use optional tags for search terms that visitors might use.
 
 Keep the cost short and state the unit, such as a drink, group or admission. Describe the last turn or entrance in `via` and put the one thing worth knowing in `tip`. Store caveats in `notes` and direct links in `sources`. Keep any access restriction that changes whether a visitor can go in the visible card. Include the route estimates from each town. Run `python check_places.py` before publishing.
+
+For a limited run, set `until` to the last performance date in `YYYY-MM-DD` format. After that day in Pacific time the event disappears from pins, counts, search and direct links.
 
 ## Local use
 
