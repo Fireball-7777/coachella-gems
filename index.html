@@ -331,33 +331,56 @@ h1 .part{filter:drop-shadow(0 1px 2px #fff9e999)}
 #leaders g.selected{opacity:1}
 .point{transform:translate(-50%,-50%);transform-origin:center;box-shadow:0 1px 3px #39251026}
 .point.active,.point:focus-visible{translate:6.5% 6.5%}
-/* Town names and counts are one target. Keep the surrounding terrain visible. */
-.area,.cluster{
- position:absolute;z-index:2;translate:-50% -50%;display:flex;align-items:center;
- touch-action:none;white-space:nowrap;border-radius:30px;
- font-size:clamp(12px,1.22vw,16px);font-weight:670;letter-spacing:-.015em
+/* The stack previews the most common activities in the current filters. */
+.area{
+ --disc:clamp(36px,3.35vw,48px);
+ position:absolute;z-index:2;translate:-50% -50%;display:flex;align-items:center;gap:9px;
+ touch-action:none;white-space:nowrap;border-radius:30px;min-height:44px;
+ font-size:clamp(13px,1.23vw,17px);font-weight:680;letter-spacing:-.02em;
+ color:#26342c;text-shadow:0 0 2px #fffef8,0 0 5px #fffef8,0 0 8px #fffef8
 }
-.area{gap:6px;min-height:40px;color:#26342c;text-shadow:0 0 2px #fffef8,0 0 5px #fffef8,0 0 8px #fffef8}
 .area.flip{flex-direction:row-reverse}
-.area b,.cluster{
- display:grid;place-items:center;background:#334c40;color:#fffdf5;
- width:clamp(28px,2.65vw,36px);aspect-ratio:1;border:1.5px solid #fff9e9;
- font-size:clamp(13px,1.12vw,16px);font-weight:640;letter-spacing:0;text-shadow:none;
- box-shadow:0 1px 4px #4637222b;transition:scale .18s ease-out
+.stack{display:flex;position:relative;align-items:center;isolation:isolate;transition:transform .18s cubic-bezier(.2,.8,.25,1.3)}
+.stack i,.contents i{display:grid;place-items:center;border-radius:50%;background:var(--color);color:#2a302e}
+.stack i{
+ width:var(--disc);aspect-ratio:1;border:1.6px solid #fffdf4;
+ box-shadow:0 1px 4px #46372230;transition:transform .2s cubic-bezier(.2,.8,.25,1.3)
 }
-.area b{border-radius:50%}
-.area.single b{background:var(--color);color:var(--ink)}
-.area svg{width:62%;height:62%}
-.cluster{width:var(--marker);box-shadow:0 0 0 3px #334c4026,0 2px 6px #45362625}
-.area:before,.cluster:before{content:'';position:absolute;inset:-3px;border-radius:inherit}
-@media(hover:hover){.area:hover b,.cluster:hover{scale:1.08}}
-.area:active b,.cluster:active{scale:.96}
+.stack i+i{margin-left:calc(var(--disc)*-.23)}
+.stack svg{width:57%;height:57%}
+.stack i:has(+i) svg{translate:-9% 0}
+@media(max-width:760px),(max-height:519px){.stack i:nth-child(2) svg{translate:0 0}}
+.stack b{
+ position:absolute;right:-4px;top:-5px;min-width:19px;padding:0 4px;height:19px;
+ display:grid;place-items:center;border-radius:12px;background:#2c4038;color:#fffef8;
+ font-size:11px;font-variant-numeric:tabular-nums;font-weight:690;letter-spacing:0;
+ text-shadow:none;box-shadow:0 0 0 1.5px #fff9ee,0 1px 4px #45362828
+}
+.area>*{pointer-events:none}.area{-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.area:active .stack{transform:scale(.94)}
+.contents{
+ position:absolute;display:grid;gap:6px;left:50%;bottom:calc(100% + 7px);padding:11px 14px;
+ border-radius:16px;background:#fffdf6f5;box-shadow:0 3px 18px #40342124;
+ font-size:13px;font-weight:550;letter-spacing:0;text-shadow:none;
+ translate:calc(-50% + var(--shift,0px)) 3px;opacity:0;visibility:hidden;
+ transition:opacity .14s,translate .16s,visibility 0s .16s
+}
+.contents.below{bottom:auto;top:calc(100% + 7px)}
+.contents span{display:flex;align-items:center;gap:8px}
+.contents i{width:23px;height:23px}.contents svg{width:15px;height:15px}
+.contents strong{margin-left:auto;padding-left:10px;font-weight:650}
+.area.preview{z-index:5}
+.area.preview .stack{transform:scale(1.06)}
+.area.preview .stack i:first-child:not(:only-child){transform:translateX(-3px)}
+.area.preview .contents{visibility:visible;opacity:1;translate:calc(-50% + var(--shift,0px)) 0;transition-delay:.05s}
+@media(max-width:760px),(max-height:519px){
+ .area{--disc:34px;gap:7px;font-size:12.5px;min-height:41px}
+ .stack i:nth-child(n+3){display:none}
+ .stack b{height:17px;min-width:17px;right:-3px;top:-4px;font-size:10px;padding-inline:3px}
+}
 @media(max-height:490px),(max-width:355px){
- .area{min-height:34px;gap:4px;font-size:11.5px}.area b{width:25px;font-size:12px}
+ .area{--disc:30px;min-height:36px;gap:6px;font-size:11.5px}
 }
-@keyframes revealPins{from{opacity:.35}to{opacity:1}}
-#markers.reveal>:not([hidden]){animation:revealPins .16s ease-out}
-
 #card{
  background:linear-gradient(135deg,#ffffffec 0%,#fffefaac 46%,#f8faf5c9 100%);
  box-shadow:inset 0 1px 1px #fff,inset 1px 0 1px #ffffffa8,inset -1px -1px 1px #fff9,
@@ -6785,7 +6808,9 @@ const areas=[
  ['North Shore',1184,618,488,600]
 ];
 const areaName=p=>p.city==='Cathedral City Cove'?'Cathedral City':p.city;
-let tiers=[],displayed=[],currentTier,overviewLayout;
+let groups=[],pins=[],displayed=[],overviewLayout,pinLevels;
+let opening=false,unfold=0,transitionFrame=0,transitionStart=0,fromUnfold=0;
+const splitZoom=()=>home*2.15;
 
 const scaleSteps=64;
 function solveLevels(visible,sx,sy){
@@ -6830,76 +6855,79 @@ function solveLevels(visible,sx,sy){
  }
  return levels;
 }
-// Partition within towns, then split the widest group first. Each zoom tier
-// refines its parent, so a place never hops between groups as the map moves.
-function buildTiers(){
- for(const tier of tiers)for(const node of tier.nodes)if(node.members)node.el.remove();
- const visible=items.filter(i=>matches(i.p,prefs));
+// Use one overview and one set of pins. A tap never opens another stack.
+function buildGroups(){
+ cancelAnimationFrame(transitionFrame);transitionFrame=0;
+ for(const group of groups)group.el.remove();
+ pins=items.filter(i=>matches(i.p,prefs));
  for(const {el,line} of items){el.hidden=true;line.style.display='none'}
- const grouped=new Map(areas.map(([name,...coords])=>[name,{anchor:pos(coords),members:[]}]));
- for(const i of visible){
-  const name=areaName(i.p);
-  if(!grouped.has(name))grouped.set(name,{anchor:i.anchor,members:[]});
-  grouped.get(name).members.push(i);
+ const byTown=new Map(areas.map(([name,...coords])=>[name,{name,anchor:pos(coords),members:[]}]));
+ for(const item of pins){
+  const name=areaName(item.p);
+  if(!byTown.has(name))byTown.set(name,{name,anchor:item.anchor,members:[]});
+  item.group=byTown.get(name);item.group.members.push(item);
  }
- tiers=[1,1.86*home,3.35*home,5.8*home].map(z=>({z,nodes:[]}));
- const sx=mapWidth/(portrait?720:1260),sy=mapHeight/(portrait?716:680);
- function add(name,members,level,center){
-  const tier=tiers[level],n=members.length;
-  if(level&&n===1){
-   for(let i=level;i<tiers.length-1;i++)tiers[i].nodes.push(members[0]);
-   return;
-  }
-  const xs=members.map(i=>i.anchor[0]),ys=members.map(i=>i.anchor[1]);
-  const left=Math.min(...xs),right=Math.max(...xs),top=Math.min(...ys),bottom=Math.max(...ys);
-  const w=(right-left)*sx,h=(bottom-top)*sy;
-  if(level&&Math.max(w,h)*tier.z>(level===1?92:65)){
-   const axis=w>=h?0:1;
-   const ordered=members.slice().sort((a,b)=>a.anchor[axis]-b.anchor[axis]);
-   const mid=((axis?top:left)+(axis?bottom:right))/2;
-   const cut=ordered.findIndex(i=>i.anchor[axis]>mid);
-   add(name,ordered.slice(0,cut),level);add(name,ordered.slice(cut),level);return;
-  }
-  const el=document.createElement('button'),anchor=center||[(left+right)/2,(top+bottom)/2];
-  const node={el,name,anchor,spread:anchor,members};
-  el.className=level?'cluster':'area';
-  el.hidden=true;
+ groups=[...byTown.values()].filter(g=>g.members.length);
+ for(const group of groups){
+  const {name,members}=group,n=members.length;
+  const counts=Object.keys(symbols).map(k=>[k,members.filter(i=>i.p.cat===k).length])
+   .filter(([,count])=>count).sort((a,b)=>b[1]-a[1]);
+  const el=group.el=document.createElement('button');
+  el.className='area';
+  const glyph=k=>'<i style="--color:var(--'+symbols[k][1]+')">'+icon(k)+'</i>';
+  const stack=document.createElement('span');stack.className='stack';
+  stack.innerHTML=counts.slice(0,3).map(([k])=>glyph(k)).join('')+(n>1?'<b>'+n+'</b>':'');
+  el.append(stack,name);
+  const preview=document.createElement('span');preview.className='contents';preview.setAttribute('aria-hidden','true');
+  preview.innerHTML=counts.map(([k,count])=>'<span>'+glyph(k)+symbols[k][0]+'<strong>'+count+'</strong></span>').join('');
+  el.append(preview);
   el.setAttribute('aria-label',n>1?'Explore '+name+', '+n+' places':members[0].p.name+', '+name);
-  if(level)el.textContent=n;
-  else{
-   const badge=document.createElement('b');
-   if(n===1){
-    const k=members[0].p.cat;
-    el.classList.add('single');el.style.setProperty('--color','var(--'+symbols[k][1]+')');
-    badge.innerHTML=icon(k);
-   }else badge.textContent=n;
-   el.append(badge,name);
-  }
+  el.setAttribute('aria-description',counts.map(([k,count])=>symbols[k][0]+' '+count).join(', '));
+  const showPreview=()=>{
+   const b=el.getBoundingClientRect(),w=preview.offsetWidth/2+10;
+   const cx=b.left+b.width/2;
+   preview.style.setProperty('--shift',clamp(cx,w,W-w)-cx+'px');
+   preview.classList.toggle('below',b.top<preview.offsetHeight+70);
+   el.classList.add('preview');
+  };
+  let hold;
+  const dismissPreview=()=>{clearTimeout(hold);el.classList.remove('preview')};
+  el.onpointerenter=e=>{
+   if(e.pointerType==='mouse'&&!drag&&!raf&&!transitionFrame&&!e.buttons&&performance.now()>=suppressHoverUntil)showPreview();
+  };
+  el.onfocus=()=>{if(el.matches(':focus-visible'))showPreview()};
+  el.onpointerdown=e=>{
+   dismissPreview();
+   if(e.pointerType==='mouse')return;
+   hold=setTimeout(()=>{
+    if(!el.isConnected||el.hidden||ignoreClick||touches.size!==1||!touches.has(e.pointerId))return;
+    ignoreClick=true;showPreview();
+   },315);
+  };
+  el.onblur=el.onpointerleave=el.onpointerup=el.onpointercancel=el.onlostpointercapture=dismissPreview;
   el.onclick=e=>{
    if(ignoreClick&&e.detail)return;
    if(n===1){openPlace(members[0]);return}
-   // A city opens to nearby activities. One more tap always opens the pins.
-   const fit=Math.min((W-86)/w,(H-160)/h);
-   let next=level?3:(fit>=tiers[2].z?2:1);
-   while(next<tiers.length-1&&tiers[next].nodes.some(b=>b.members?.length===n&&b.members.includes(members[0])))next++;
-   const z=tiers[next].z;
-   const goal=clamp(fit,z*1.06,tiers[next+1]?.z*.95||z*1.4);
-   const focus={x0:((left+right)/2+(portrait?80:0))*sx,y0:((top+bottom)/2+(portrait?56:0))*sy};
+   const xs=members.map(i=>i.anchor[0]),ys=members.map(i=>i.anchor[1]);
+   const left=Math.min(...xs),right=Math.max(...xs),top=Math.min(...ys),bottom=Math.max(...ys);
+   const sx=mapWidth/(portrait?720:1260),sy=mapHeight/(portrait?716:680);
+   const fit=Math.min((W-108)/((right-left)*sx),(H-178)/((bottom-top)*sy));
+   const goal=clamp(fit,splitZoom()*1.07,home*6.5);
+   const focus={name,x0:((left+right)/2+(portrait?80:0))*sx,y0:((top+bottom)/2+(portrait?56:0))*sy};
    fly(goal,W/2,H/2,false,focus);
    if(!e.detail)flight.keyboardGroup=members;
   };
-  markers.append(el);tier.nodes.push(node);
-  if(level<2)add(name,members,level+1);
+  markers.append(el);
  }
- for(const [name,{anchor,members}] of grouped)if(members.length)add(name,members,0,anchor);
- tiers[3].nodes=visible;
- currentTier=overviewLayout=null;lastLayout='';
+ overviewLayout=null;lastLayout='';displayed=[];
+ // Cache the collision solver before the first zoom gesture.
+ pinLevels=solveLevels(pins,mapWidth/(portrait?720:1260),mapHeight/(portrait?716:680));
 }
 // Place names beside their town dots. Choose the nearest free spot once at
 // fit and opening scale, then interpolate instead of reshuffling during pans.
 function placeAreas(sx,sy){
  const fixed=Array.from(document.querySelectorAll('#from,h1,.north,#tools,#zoom'),el=>el.getBoundingClientRect());
- const boxes=displayed.map(({el})=>[el.offsetWidth,el.offsetHeight,el.firstElementChild.offsetWidth]);
+ const boxes=groups.map(({el})=>[el.offsetWidth,el.offsetHeight,el.firstElementChild.offsetWidth]);
  function place(z,ox,oy){
   // On a narrow screen, reserve space up the valley from the shoreline.
   // Keep this spacing even when a filter leaves some towns without pins.
@@ -6921,7 +6949,7 @@ function placeAreas(sx,sy){
     [cathedral,['Cathedral City']],[springs,['Palm Springs','Thousand Palms']]
    ])for(const name of names)rows.set(name,cy);
   }
-  return displayed.map(({name,anchor:[u,v]},i)=>{
+  return groups.map(({name,anchor:[u,v]},i)=>{
    const [width,height,d]=boxes[i],w=width/2,h=height/2;
    const x=(u+(portrait?80:0))*sx*z+ox,y=rows.get(name)??((v+(portrait?56:0))*sy*z+oy);
    // Put western labels toward the mountains, keeping the east valley clear.
@@ -6929,7 +6957,7 @@ function placeAreas(sx,sy){
    let best,cost=Infinity;
    for(const dir of [1,-1]){
     const ideal=x+dir*(w-d/2);
-    const clearance=portrait?13:9;
+    const clearance=portrait?11:16;
     for(let r=0;r<=Math.max(180,W*.25);r+=6){
      if(r*r>cost)break;
      for(const sign of [1,-1]){
@@ -6945,45 +6973,67 @@ function placeAreas(sx,sy){
    }
    const {cx,cy,dir}=best||{cx:x,cy:y,dir:1};
    taken.push({left:cx-w,top:cy-h,right:cx+w,bottom:cy+h});
-   return {x:cx-ox,y:cy-oy,dir};
+   return {x:cx-ox,y:cy-oy,dir,offset:dir*(d-w*2)/2};
   });
  }
  const fit=place(1,overviewX(),(H-mapHeight)/2);
  const start=home===1?fit:place(home,portrait?W/2-292*W/550*home:W*(1-home)/2,openingY());
  return {fit,start};
 }
-function revealZoom(item,z){
- return Math.max(z,tiers.find(t=>t.nodes.includes(item)).z*1.07);
+function revealZoom(z){return Math.max(z,splitZoom()*1.25)}
+// Animate one reversible value for the whole valley. Reproject both ends on
+// every frame so that the icons follow the fingers while they fan out.
+function animateGroups(now){
+ transitionFrame=0;
+ const t=clamp((now-transitionStart)/220,0,1);
+ unfold=fromUnfold+(Number(opening)-fromUnfold)*t*t*(3-2*t);
+ if(t<1)transitionFrame=requestAnimationFrame(animateGroups);
+ if(!raf||t===1){spreadPins(zoom,pinSize(zoom));layoutLabels()}
 }
-function spreadPins(z,size){
- const key=[portrait,z,mapWidth,mapHeight].join('/');
- if(key===lastLayout)return;
- const sx=mapWidth/(portrait?720:1260),sy=mapHeight/(portrait?716:680);
- const tier=tiers.findLast(t=>z>=t.z),visible=tier.nodes;
- if(currentTier!==tier){
-  for(const node of displayed){node.el.hidden=true;if(node.line)node.line.style.display='none'}
-  for(const node of visible)node.el.hidden=false;
-  if(currentTier&&!reduced.matches){
-   markers.classList.remove('reveal');
-   void markers.offsetWidth;
-   markers.classList.add('reveal');
-  }
-  displayed=visible;currentTier=tier;
+function spreadPins(z,size,instant=false){
+ // A slight dead zone keeps jitter at the boundary from restarting the motion.
+ const threshold=opening&&!instant&&displayed.length ? .97 : 1;
+ const detail=z>=splitZoom()*threshold;
+ if(!displayed.length||instant||reduced.matches){
+  cancelAnimationFrame(transitionFrame);transitionFrame=0;
+  opening=detail;unfold=Number(detail);
+ }else if(opening!==detail){
+  opening=detail;fromUnfold=unfold;transitionStart=performance.now();
+  if(!transitionFrame)transitionFrame=requestAnimationFrame(animateGroups);
  }
+ displayed=opening?pins:groups;
+ const key=[z,unfold,opening].join('/');
+ if(key===lastLayout)return;
  lastLayout=key;
+ const sx=mapWidth/(portrait?720:1260),sy=mapHeight/(portrait?716:680);
  art.style.setProperty('--detail',Math.min(.76,Math.max(0,(z/home-1.02)*.86)));
- if(tier===tiers[0]){
-  overviewLayout??=placeAreas(sx,sy);
+ if(unfold<1||transitionFrame){
+  if(!overviewLayout){
+   for(const {el} of groups)el.hidden=false;
+   overviewLayout=placeAreas(sx,sy);
+  }
   const t=home===1?1:clamp((z-1)/(home-1),0,1);
-  visible.forEach(({el,anchor:[u,v]},i)=>{
+  groups.forEach((g,i)=>{
+   const {el,anchor:[u,v]}=g;
    const a=overviewLayout.fit[i],b=overviewLayout.start[i];
-   el.classList.toggle('flip',(t<.5?a:b).dir<0);
-   el.style.left=(a.x+(b.x-a.x)*t+(u+(portrait?80:0))*sx*Math.max(0,z-home))+'px';
-   el.style.top=(a.y+(b.y-a.y)*t+(v+(portrait?56:0))*sy*Math.max(0,z-home))+'px';
+   const layout=t<.5?a:b;
+   const x=a.x+(b.x-a.x)*t+(u+(portrait?80:0))*sx*Math.max(0,z-home);
+   const y=a.y+(b.y-a.y)*t+(v+(portrait?56:0))*sy*Math.max(0,z-home);
+   g.x=x+layout.offset;g.y=y;
+   if(el.hidden)el.hidden=false;
+   if(el.inert!==opening)el.inert=opening;
+   if(opening||raf||drag)el.classList.remove('preview');
+   el.classList.toggle('flip',layout.dir<0);
+   el.style.left=x+'px';el.style.top=y+'px';
+   el.style.opacity=clamp(1-unfold*1.65,0,1);
+   el.style.scale=1-unfold*.16;
   });
+ }else for(const {el} of groups)if(!el.hidden)el.hidden=true;
+ if(!unfold&&!transitionFrame){
+  for(const {el,line} of pins)if(!el.hidden){el.hidden=true;line.style.display='none'}
   return;
  }
- const pinLevels=tier.levels??=solveLevels(visible,sx,sy);
+ const visible=pins;
  const step=Math.log(z)/Math.log(maxZoom)*scaleSteps;
  const lo=Math.min(scaleSteps-1,Math.floor(step)),a=pinLevels[lo],b=pinLevels[lo+1];
  const blend=(z-maxZoom**(lo/scaleSteps))/(maxZoom**((lo+1)/scaleSteps)-maxZoom**(lo/scaleSteps));
@@ -6995,8 +7045,13 @@ function spreadPins(z,size){
  }
  for(const item of visible){
   const {el,line,ax,ay,x,y}=item;
-  el.style.left=x+'px';el.style.top=y+'px';
-  if(!line)continue;
+  if(el.hidden)el.hidden=false;
+  if(el.inert===opening)el.inert=!opening;
+  const source=unfold===1?item:item.group;
+  el.style.left=(x+(source.x-x)*(1-unfold))+'px';
+  el.style.top=(y+(source.y-y)*(1-unfold))+'px';
+  el.style.opacity=clamp((unfold-.12)*1.5,0,1);
+  el.style.transform=unfold===1?'':'translate(-50%,-50%) scale('+(0.4+.6*unfold)+')';
   const len=Math.hypot(ax-x,ay-y);
   line.style.display=len<size/2+4?'none':'';
   if(len<size/2+4)continue;
@@ -7004,7 +7059,7 @@ function spreadPins(z,size){
   line.firstElementChild.setAttribute('d','M0 0L'+(x-ax)+' '+(y-ay));
  }
  // Keep dense downtown groups legible. A selected pin always shows its exact anchor.
- leaders.style.setProperty('--lines',.78);
+ leaders.style.setProperty('--lines',.78*clamp((unfold-.75)*4,0,1));
 }
 
 
@@ -7217,21 +7272,33 @@ function layoutLabels(){
  }
  const intersects=(x,y,w,h)=>blocked.some(b=>b.left<x+w+3&&b.right>x-w-3&&b.bottom>y-h-3&&b.top<y+h+3);
  // Give towns the first clear space around their center, ahead of roads and contours.
- const overview=currentTier===tiers[0];
+ const overview=unfold<.5;
+ // Reserve the best clear spot for the town the visitor just opened.
+ const priority=flight?.focus?.name;
+ if(priority&&!overview){
+  const index=measured.findIndex(([el])=>el.className==='city'&&el.textContent===priority);
+  if(index>0)measured.unshift(...measured.splice(index,1));
+ }
  for(const [el,b] of measured){
   if(el.className==='streetName')continue;
   const w=b.width/2,h=b.height/2;
   if(el.className==='city'){
    const x=tx+el.mapX*zoom,y=ty+el.mapY*zoom;
-   const named=overview&&displayed.some(node=>node.name===el.textContent);
+   const named=overview&&groups.some(node=>node.name===el.textContent);
    el.style.visibility='hidden';
-   if(named||x<0||x>W||y<0||y>H)continue;
-   const cx=clamp(x,w+8,W-w-8);
-   for(const off of overview?[0,-20,20,-36,36]:[0,-38,38,-58,58,-78,78,-104,104,-126,126]){
+   if(named||x<0||x>W||y<0||y>H||transitionFrame)continue;
+   const selected=el.textContent===priority;
+   const offsets=overview?[0,-20,20,-36,36]:[0,-38,38,-58,58,-78,78,-104,104,-126,126];
+   const shifts=selected?[0,-24,24,-48,48,-72,72]:[0];
+   findLabel:for(const off of offsets){
     const cy=y+off;
-    if(cy<h+5||cy>H-h-5||intersects(cx,cy,w+4,h+4))continue;
-    el.style.translate=(cx-x)+'px '+off+'px';el.style.visibility='visible';
-    blocked.push({left:cx-w,right:cx+w,top:cy-h,bottom:cy+h});break;
+    if(cy<h+5||cy>H-h-5)continue;
+    for(const shift of shifts){
+     const cx=clamp(x+shift,w+8,W-w-8);
+     if(intersects(cx,cy,w+4,h+4))continue;
+     el.style.translate=(cx-x)+'px '+off+'px';el.style.visibility='visible';
+     blocked.push({left:cx-w,right:cx+w,top:cy-h,bottom:cy+h});break findLabel;
+    }
    }
    continue;
   }
@@ -7376,7 +7443,7 @@ const isCurrent=(p,day=today)=>!p.until||p.until>=day;
 const items=places.map(p=>{
 const el=document.createElement('button'),k=p.cat;
 el.hidden=!matches(p,prefs);el.className='point';el.innerHTML=icon(k);el.setAttribute('aria-label',p.name+', '+p.kind+', '+p.city);el.setAttribute('aria-expanded','false');el.setAttribute('aria-controls','card');el.style.setProperty('--color','var(--'+symbols[k][1]+')');
-const item={el,p};el.onpointerenter=e=>{if(e.pointerType==='mouse'&&W>760&&H>=520&&!drag&&!raf&&!e.buttons&&performance.now()>=suppressHoverUntil)show(item)};el.onpointerleave=leave;
+const item={el,p};el.onpointerenter=e=>{if(e.pointerType==='mouse'&&W>760&&H>=520&&!drag&&!raf&&!transitionFrame&&!e.buttons&&performance.now()>=suppressHoverUntil)show(item)};el.onpointerleave=leave;
 el.onfocus=()=>{if(el.matches(':focus-visible')&&!drag&&!raf)show(item)};
 el.onclick=e=>{if(ignoreClick&&e.detail)return;if(active===item&&locked){hide();return}show(item,true);if(e.detail===0)$('#close').focus({preventScroll:true})};
 markers.append(el);return item
@@ -7387,7 +7454,7 @@ function filterMap(){
  for(const {p,el} of items){
   el.setAttribute('aria-label',p.name+', '+displayPlace(p).kind+', '+p.city);
  }
- buildTiers();spreadPins(zoom,pinSize(zoom));
+ buildGroups();spreadPins(zoom,pinSize(zoom));
  updateFilter();
  // Avoid an empty map when only out-of-view places match a filter.
  const visible=displayed;
@@ -7400,7 +7467,7 @@ function filterMap(){
 function openPlace(item){
  stop();dismiss();query.blur();
  if(!matches(item.p,prefs))return;
- target=revealZoom(item,zoom);
+ target=revealZoom(zoom);
  // Leave the selected marker below the card on narrow screens.
  centerPoint(item,target,W<780?Math.min(H-70,Math.max(470,H*.76)):H/2);
  controls();show(item,true);
@@ -7454,7 +7521,7 @@ function boundY(y,z){
 const boundX=(x,z)=>clamp(x,W-mapWidth*z,0);
 const overviewX=()=>portrait?W/2-mapWidth*305/720:0;
 function centerPoint(item,z,screenY=H/2){
- spreadPins(z,pinSize(z));
+ spreadPins(z,pinSize(z),true);
  render(z,W/2-item.x,screenY-item.y);
 }
 const pinSize=z=>Math.min(48,base*Math.pow(z,.42));
@@ -7521,10 +7588,10 @@ function resize(){
  home=portrait?clamp((H-100)/(unit*570),1.025,1.305):W<=760&&H<560?1.18:1;
  const factor=portrait?unit:Math.min(W/1260,H/680);
  base=clamp(factor*(portrait?37:39),Math.min(26,factor*(portrait?38:47)),46);
- landscape();buildTiers();target=home;
- if(preserve&&selected)centerPoint(selected,target=revealZoom(selected,zoom));
+ landscape();buildGroups();target=home;
+ if(preserve&&selected)centerPoint(selected,target=revealZoom(zoom));
  else if(preserve){target=zoom;render(zoom,W/2-cpx*mapWidth*zoom,H/2-cpy*mapHeight*zoom)}
- else if(selected)centerPoint(selected,target=revealZoom(selected,home));
+ else if(selected)centerPoint(selected,target=revealZoom(home));
  else{
   const top=openingY();
   render(home,portrait?W/2-292*unit*home:W*(1-home)/2,top);
@@ -7535,14 +7602,17 @@ function resize(){
 let flight;
 function tick(now){
  const {z,x,y,dx,dy,start}=flight;
- const duration=target<z?346:285;
- const f=reduced.matches?1:clamp((now-start)/duration,0,1),t=1-(1-f)**3*(1+1.8*f);
+ const ratio=target/z;
+ const duration=flight.focus?.x0?430:target<z?346:285;
+ const f=reduced.matches?1:clamp((now-start)/duration,0,1);
+ const eased=1-(1-f)**3*(1+1.8*f);
+ const t=Math.abs(ratio-1)<.001?eased:(ratio**eased-1)/(ratio-1);
  if(f===1)render(target,dx,dy);else render(z+(target-z)*t,x+(dx-x)*t,y+(dy-y)*t);
  raf=f<1?requestAnimationFrame(tick):0;
  if(!raf&&flight.bounce)bump();
  if(!raf&&flight?.keyboardGroup){
   const members=flight.keyboardGroup;
-  const child=displayed.find(n=>members.includes(n.members?.[0]||n));
+  const child=displayed.find(n=>members.includes(n));
   child?.el.focus({preventScroll:true});
  }
 }

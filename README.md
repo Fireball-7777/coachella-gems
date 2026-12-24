@@ -8,7 +8,7 @@ Choose **Driving from** in the opening card. The map starts in Indio and remembe
 
 The first tile, **Select all**, starts with every category. Pick one to narrow the map, then add others or tap again to remove one. **Free only** keeps places with a free activity, sometimes on specific days. The 21+ setting starts on **Yes**. Choosing **No** hides lounges and known 21+ activities. Other places may still have age limits for particular shows or sessions. **Discover the Desert** applies your choices. Tap outside the card or press Escape to discard edits.
 
-The overview groups matching places by city or area. Tap a name or a number to zoom in. Tap a smaller group to see individual pins. A single result shows its activity icon and opens directly. Use **Fit map** to return to the overview.
+The overview groups matching places by city or area. The colored icons show the most common activities and the badge counts all matching places. Hover with a mouse, focus with the keyboard or press and hold on a phone to see the full category breakdown. Tap the city once to open the individual pins. A single result shows its activity icon and opens directly. Use **Fit map** to return to the overview.
 
 Use the magnifier to search within your filters by place, city or activity. Search results open the place directly. Tap a pin for travel time, cost, directions and a local tip. Each row in **Sources** shows what the link covers and who published it. Shared links go straight to the place. Drag to pan, pinch or scroll to zoom up to 64×, and use the middle map control to fit the valley. Tap **+** with a place selected to center its neighborhood. Nearby pins spread farther apart as you zoom in. Keyboard controls include +, −, 0, arrow keys and Escape.
 
