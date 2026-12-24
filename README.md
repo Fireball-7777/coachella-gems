@@ -12,7 +12,9 @@ Search by place or city using the magnifier below the compass. Choose a category
 
 The map compresses the edges of the valley to make room for crowded areas. Short lines connect offset symbols to their geographic anchors. **Directions** opens a driving route from a central point in the selected town. Use the pin icon to open just the destination. Travel times and miles are saved route estimates, excluding live traffic. Parking, weather and road closures can affect the actual trip.
 
-Use the compass to read the elevation bands. Tap the sunrise and sunset arrows for today's times and bearings in your selected town. These assume a level horizon. A ridge may delay your first view of the sun or obscure it before sunset.
+Phones open on a closer view of the central valley. Drag in either direction to explore or use the middle zoom control to see the whole valley. Search brings off-screen destinations into view.
+
+Use the compass to read the elevation bands. The sunrise and sunset marks indicate the directions to look on the eastern and western horizons. Their arrows follow the season for the selected town. The labels shift to avoid covering pins. The calculation assumes a level horizon, so local ridges can change where the sun first or last appears.
 
 Daytime imagery cannot establish the view from a particular seat at night. Check posted access, parking restrictions, weather and current venue information before making a trip.
 
