@@ -61,14 +61,12 @@ main{position:relative;isolation:isolate;overflow:hidden;flex:1;min-height:0}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 h1{position:absolute;z-index:4;top:max(16px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:white;border-radius:16px;box-shadow:var(--lift);padding:0 19px;pointer-events:none}
 
-#tools{position:absolute;top:85px;right:max(18px,env(safe-area-inset-right));z-index:6;background:white;border-radius:16px;box-shadow:var(--lift);padding:4px;width:52px}
+#tools{position:absolute;top:85px;right:max(14px,env(safe-area-inset-right));z-index:6;width:52px}
 #tools button{position:relative;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;transition:background .16s}
 #tools #filters{display:none}
 #tools svg,.tag svg,#results svg{width:25px;height:25px;padding:4px;border-radius:50%;background:var(--color);flex:none}
-#tools #find svg,#tools #filters svg{width:21px;height:21px;padding:0}
+#tools #find svg,#tools #filters svg{width:24px;height:24px;padding:0}
 #find:after{content:'';width:25px;height:1px;background:#e8e9e5;bottom:-3px;position:absolute;left:10px}
-#panel{margin-top:5px}
-#tools button[aria-pressed=true],#tools button[aria-expanded=true]{background:#eff0eb}
 #tools button[aria-pressed=true]:after{content:'';position:absolute;left:0;top:15px;height:14px;width:3px;border-radius:2px;background:var(--ink)}
 #tools button span{position:absolute;right:calc(100% + 12px);display:none;align-items:center;gap:12px;pointer-events:none;white-space:nowrap;font-size:13px;font-weight:550;background:white;box-shadow:var(--lift);padding:9px 12px;border-radius:10px}
 #tools button:focus-visible span{display:flex}
@@ -77,7 +75,7 @@ h1{position:absolute;z-index:4;top:max(16px,env(safe-area-inset-top));left:50%;t
 #lookup{z-index:9;right:80px;top:85px;padding:8px;max-height:calc(100dvh - 111px);width:min(350px,calc(100vw - 94px));display:flex;flex-direction:column}
 #results button{border-radius:11px;display:flex;align-items:center;gap:11px;min-height:46px;font-weight:500;font-size:14px;width:100%;text-align:left;padding:7px 12px}
 @media(hover:hover){#tools button:hover{background:#f3f4ef}#tools button:hover span{display:flex}}
-@media(max-width:760px),(max-height:550px){
+@media(max-width:760px),(max-height:459px){
  h1{top:max(10px,env(safe-area-inset-top));border-radius:13px;padding:0 13px}
  .north{right:max(9px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top))}
  #tools{right:max(9px,env(safe-area-inset-right));top:calc(max(8px,env(safe-area-inset-top)) + 61px);width:44px;padding:0;border-radius:14px}
@@ -92,7 +90,7 @@ h1{position:absolute;z-index:4;top:max(16px,env(safe-area-inset-top));left:50%;t
 @media(max-height:520px){h1{top:8px}#panel{top:0;max-height:calc(100dvh - 83px)}}
 
 /* Each half uses the same transparent image at its original aspect ratio. */
-h1{--logo:clamp(202px,17vw,248px);display:flex;align-items:center;gap:calc(var(--logo)*.054);padding:0 19px}
+h1{--logo:clamp(220px,18.6vw,270px);display:flex;align-items:center;gap:calc(var(--logo)*.054);padding:0 19px}
 h1 .part{display:block;overflow:hidden;width:calc(var(--logo)*.625)}
 h1 .part:last-child{width:calc(var(--logo)*.375)}
 h1 img{width:var(--logo);display:block;max-width:none;height:auto}
@@ -136,7 +134,7 @@ h1 .part:last-child img{transform:translateX(-62.5%)}
 #mapCredits{font-size:11.5px;color:#626961;line-height:1.45;margin-bottom:0}
 @media(max-width:980px){#from{flex-direction:column;align-items:flex-start;gap:1px;line-height:1.2;font-size:11px;padding:7px 10px}#from strong{font-size:13px}}
 @media(max-width:760px){
- h1{--logo:clamp(128px,40vw,194px);padding-inline:11px}
+ h1{--logo:clamp(132px,43vw,208px);padding-inline:11px}
  #from{top:max(10px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));max-width:calc((100% - var(--wordWidth,40vw)*1.054)/2 - 24px);font-size:10.5px;min-width:0;padding:7px 8px}
  #from strong{font-size:12px;gap:2px;line-height:1.15}#from>span{white-space:nowrap}
 
@@ -148,18 +146,18 @@ h1 .part:last-child img{transform:translateX(-62.5%)}
  #from{padding-inline:6px}#from strong{font-size:11.5px}#from>span{font-size:10px}
 }
 @media(max-width:355px){
- h1{--logo:37vw;padding-inline:8px}
+ h1{--logo:39vw;padding-inline:8px}
  #from{max-width:calc(31vw - 20px);padding-inline:5px}#from strong{font-size:11px}
 
  #zoom button{width:37px}
 }
 @media(max-height:530px){
- h1{--logo:138px}
+ h1{--logo:150px}
  #from{top:8px;min-height:38px}
 }
 
 /* The controls sit directly on the map. Light edge shadows protect the strokes over roads. */
-#tools,#zoom,h1,#from{background:transparent;box-shadow:none;border:0;border-radius:0}
+#zoom,h1,#from{background:transparent;box-shadow:none;border:0;border-radius:0}
 h1{filter:drop-shadow(0 0 1px #fff9ebd9) drop-shadow(0 1px 4px #fff9eb8f)}
 #from{font-size:clamp(15px,1.12vw,18px);padding:0 3px;color:#242925;font-weight:500;cursor:pointer;text-shadow:0 0 3px #fff8ea,0 0 7px #fff7eac9}
 #from>span,#cityName{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.24em;text-decoration-skip-ink:auto}
@@ -167,28 +165,25 @@ h1{filter:drop-shadow(0 0 1px #fff9ebd9) drop-shadow(0 1px 4px #fff9eb8f)}
 #tools button,#zoom button,.north{color:#232925;text-shadow:0 0 3px #fff8ee,0 0 5px #fff8ee}
 #tools button[aria-pressed=true],#tools button[aria-expanded=true],#tools button:hover,#zoom button:enabled:hover{background:transparent}
 #tools button[aria-pressed=true]:after,#zoom button+button:before,#find:after{display:none}
-#tools button[aria-pressed=true] svg{box-shadow:0 0 0 1.5px #2d332f}
-#tools button[aria-pressed=true] .allWord{text-decoration:underline;text-underline-offset:4px}
-#tools button .allWord{font-size:15px}
+#tools button[aria-pressed=true] .allWord{color:var(--land);background:var(--ink);text-shadow:none}
+#tools button .allWord{font-size:15px;display:grid;place-items:center;height:34px;width:34px;border-radius:50%}
 #tools svg,#zoom svg,.north svg{filter:drop-shadow(0 0 1px #fffbed) drop-shadow(0 1px 3px #fff9eab3);transition:transform .17s}
-#tools nav svg{width:28px;height:28px;padding:5px;box-shadow:0 1px 3px #3d353115}
+#tools nav svg{width:34px;height:34px;padding:6px;box-shadow:0 1px 3px #3d353115}
 #zoom button:disabled{opacity:.48}
 #zoom button svg{stroke-width:2.15}
 #zoom button:nth-child(2) svg{stroke-width:1.85}
 @media(hover:hover){#tools button:hover svg,#zoom button:enabled:hover svg{transform:scale(1.12)}}
 #frame{background:var(--land)}
 #scene.tall #art{top:-67.039106%;height:234.078212%}
-.sunmark{display:flex;align-items:center;flex-direction:column;justify-content:center;position:absolute;z-index:2;pointer-events:none;user-select:none;gap:2px;font-weight:600;font-size:12px;letter-spacing:.02em;color:#724529;line-height:1.14;text-shadow:0 0 3px #fff9ee,0 1px 4px #fff7df;transform:translate(-50%,-50%);transition:top .22s,left .22s,opacity .16s}
+.sunmark{display:flex;align-items:center;flex-direction:column;justify-content:center;position:absolute;z-index:2;pointer-events:none;user-select:none;gap:2px;font-weight:600;font-size:12px;letter-spacing:.02em;color:#724529;line-height:1.14;text-shadow:0 0 3px #fff9ee,0 1px 4px #fff7df;transform:translate(-50%,-50%)}
 .sunmark svg{height:29px;width:29px;overflow:visible;stroke:#8f4e27;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;fill:none;filter:drop-shadow(0 0 2px #fffcf2)}
 .sunmark circle{fill:#ffd58b;stroke-width:1.45}
 #west circle{fill:#f7ab78}
 .sunmark g{transform-origin:16px 16px}
-#frame.pan .sunmark,#frame.zooming .sunmark{opacity:0;transition:opacity .12s}
-#frame.pan .city,#frame.zooming .city{transition:none}
 @media(max-width:980px){
  #from{font-size:13px;gap:5px}#from strong{font-size:15px}
 }
-@media(max-width:760px),(max-height:550px){
+@media(max-width:760px),(max-height:459px){
  #from{left:max(12px,env(safe-area-inset-left));font-size:12px;gap:4px;padding:0}
  #from>span{text-decoration:none}
  #from strong{font-size:14px}
@@ -207,15 +202,116 @@ h1:before,#from:before{content:'';position:absolute;inset:-6px;pointer-events:no
 @media(max-width:760px){#from>span{text-decoration:underline;text-underline-offset:2px}#from{gap:5px}}
 @media(max-width:355px){.sunmark{font-size:10px}.sunmark svg{height:20px;width:20px}}
 
+
+/* Tools share a center line with the compass. The map stays visible between stops. */
+#tools{--step:clamp(44px,6.5vh,52px);--link:#493d3273}
+#tools>button,#tools nav button{width:100%;height:var(--step)}
+#tools>button svg{background:transparent}
+#tools button[aria-pressed=true] svg{outline:1.8px solid var(--ink);outline-offset:2px;box-shadow:none}
+#tools button:active svg{transform:scale(.96)}
+#tools[data-style=thread] nav button:before{
+ content:'';position:absolute;bottom:calc(50% + 20px);height:calc(var(--step) - 40px);width:1.5px;background:var(--link);border-radius:1px
+}
+#tools[data-style=thread] nav button:first-child:before{height:calc(var(--step) - 36px)}
+#tools[data-style=thread] .allWord{background:#eddcc7}
+#tools[data-style=thread] [aria-pressed=true] .allWord{background:var(--ink)}
+#tools:is([data-style=dune],[data-style=ink]){
+ border-radius:28px;padding-block:4px;background:#e7ceb195;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+ box-shadow:inset 0 1px 1px #fff7e788,0 3px 14px #54372219,0 1px 2px #54372220
+}
+#tools[data-style=ink]{background:#29322ff5;box-shadow:0 4px 12px #24161033}
+#tools[data-style=ink]>button,#tools[data-style=ink] .allWord{color:var(--land);text-shadow:none}
+#tools[data-style=ink] svg,#tools[data-style=dune] svg{filter:none}
+#tools[data-style=ink] [aria-pressed=true] svg{outline-color:var(--land)}
+#tools[data-style=ink] [aria-pressed=true] .allWord{background:var(--land);color:var(--ink)}
+#tools[data-style=ink] #filters.on:after{background:var(--sage)}
+#tools button span{color:var(--ink);text-shadow:none}
+#tools[data-style=tabs]{right:0;width:58px;display:grid;gap:2px}
+#tools[data-style=tabs]>button,#tools[data-style=tabs] nav button{
+ background:var(--color,#e8d6bf);border-radius:14px 0 0 14px;box-shadow:0 2px 4px #5e382015;
+ padding-right:5px;transition:transform .16s
+}
+#tools[data-style=tabs] nav{display:grid;gap:2px}
+#tools[data-style=tabs] svg{filter:none;background:none;box-shadow:none;outline:none}
+#tools[data-style=tabs] [aria-pressed=true]{transform:translateX(-6px);width:calc(100% + 6px)}
+#tools[data-style=tabs] [aria-pressed=true] .allWord{background:none}
+#tools[data-style=tabs] [data-k=All][aria-pressed=true]{background:var(--ink)}
+#tools[data-style=tabs] [aria-pressed=true]:after{display:block;left:auto;right:6px;top:calc(50% - 7px)}
+#tools[data-style=tabs] [data-k=All]:after{display:none}
+#tools[data-style=legend] button{justify-content:flex-end;gap:10px}
+#tools[data-style=legend] #find{padding-right:5px}
+#tools[data-style=legend] button span{
+ display:flex;position:static;order:-1;box-shadow:none;background:none;padding:0;font-size:14px;font-weight:600;
+ text-shadow:0 0 3px #fffaec,0 1px 6px #fff6e4
+}
+#tools[data-style=legend] button b{display:none}
+#tools[data-style=legend] #panel button[aria-pressed=true] span{text-decoration:underline;text-underline-offset:4px}
+#tools[data-style=legend]{width:142px;right:23px}
+#tools[data-style=legend] [data-k=All] .allWord{font-size:0}
+#tools[data-style=legend] [data-k=All] .allWord:before{
+ content:'';width:18px;height:18px;border-radius:50%;
+ background:conic-gradient(var(--clay) 20%,var(--sun) 20% 40%,var(--iris) 40% 60%,var(--rose) 60% 80%,var(--sage) 80%)
+}
+@media(min-width:761px) and (min-height:460px){
+ #tools[data-style=legend]~#lookup{right:179px}
+ #tools[data-style=legend]~#key{right:179px}
+}
+@media(min-width:761px) and (min-height:460px) and (max-height:550px){
+ #tools{top:66px;--step:clamp(40px,8.7vh,44px)}
+ .north{top:4px}
+ #tools nav svg,#tools button .allWord{width:31px;height:31px}
+ #tools[data-style=thread] nav button:before{bottom:calc(50% + 17px);height:calc(var(--step) - 34px)}
+}
+@media(max-width:760px),(max-height:459px){
+ #tools{--step:48px;width:48px;right:max(7px,env(safe-area-inset-right))}
+ #tools[data-style=thread]>button{background:#ddc2a64a;border-radius:50%}
+ #tools[data-style=thread] #filters:before{content:'';position:absolute;bottom:calc(50% + 16px);height:16px;width:1.5px;background:var(--link)}
+ #tools[data-style=tabs]{width:52px}
+ #tools[data-style=legend]{width:62px;right:3px}
+ #tools[data-style=legend]>button,#tools[data-style=legend] #find{flex-direction:column;justify-content:center;gap:3px;padding:0;height:57px}
+ #tools[data-style=legend]>button span{order:0;font-size:11px}
+ #tools[data-style=legend] #panel{right:66px}
+ #tools #panel{right:56px;max-width:calc(100vw - 80px)}
+ #tools #panel nav button{height:46px;justify-content:flex-start;width:100%;transform:none;background:none;box-shadow:none;border-radius:10px;padding-inline:10px}
+ #tools #panel nav button[aria-pressed=true]{background:#49382012}
+ #tools #panel nav button:before,#tools #panel nav button:after,#tools #panel .allWord{display:none}
+ #tools #panel nav button span{order:0;font-size:14px;font-weight:550;text-decoration:none!important}
+ #tools #panel nav button b{display:block}
+ #tools #panel nav button svg{background:var(--color);outline:none;width:30px;height:30px;padding:5px}
+}
+@media(max-height:340px){#tools{--step:44px;top:59px}}
+
+/* The style chooser only appears on comparison links. */
+#compare{position:absolute;bottom:max(16px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
+ z-index:6;display:flex;align-items:center;justify-content:space-between;gap:4px;
+ color:#fff8ec;background:#2c302dec;border-radius:28px;box-shadow:0 3px 14px #251d1524}
+#compare button{display:grid;place-items:center;width:46px;height:46px;border-radius:50%}
+#compare svg{width:19px;height:19px}
+#compare output{display:flex;align-items:center;justify-content:center;gap:11px;min-width:108px;font-size:14px;font-weight:600}
+#compare small{font-size:12px;color:#e7cfad;font-weight:500;font-variant-numeric:tabular-nums}
+@media(hover:hover){#compare button:hover{background:#ffffff1a}}
+@media(max-width:700px){
+ #compare{bottom:max(12px,env(safe-area-inset-bottom));left:min(50%,calc(100% - 242px));gap:0}
+ #compare output{font-size:13px;min-width:90px;gap:7px}
+ #compare button{width:44px;height:44px}
+}
+@media(max-width:355px){
+ #compare{left:10px;transform:none}
+ #compare output{min-width:78px}
+}
+@media(min-width:701px) and (max-height:560px){
+ #compare{bottom:6px}
+ #compare button{height:40px}
+}
 </style>
 </head>
 <body>
 <main>
 <h1 aria-label="Coachella Gems"><span class="part"><img src="wordmark.png" alt="Coachella Gems" fetchpriority="high"></span><span class="part" aria-hidden="true"><img src="wordmark.png" alt=""></span></h1>
 <label id="from"><span>Driving from</span><strong><span id="cityName">Indio</span><svg width="13" height="13" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg></strong><select id="origin" aria-label="Driving from"></select></label>
-<div id="tools" role="group" aria-label="Map tools">
+<div id="tools" data-style="thread" role="group" aria-label="Map tools">
 <button id="find" aria-expanded="false" aria-label="Search places" aria-controls="lookup"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg><span>Search places</span></button>
-<button id="filters" aria-controls="panel" aria-expanded="false" aria-label="Filters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M3 7h5m5 0h8M3 17h10m5 0h3"/><circle cx="10.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg></button>
+<button id="filters" aria-controls="panel" aria-expanded="false" aria-label="Filters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M3 7h5m5 0h8M3 17h10m5 0h3"/><circle cx="10.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg><span hidden>Filter</span></button>
 <div id="panel"><nav aria-label="Filter the map"></nav></div>
 </div>
 <div id="lookup" hidden><input type="search" aria-label="Search by place or city" id="query" placeholder="Search by place or city" autocomplete="off"><div id="results"></div></div>
@@ -259,6 +355,11 @@ h1:before,#from:before{content:'';position:absolute;inset:-6px;pointer-events:no
 </div>
 </div>
 </aside>
+<div id="compare" role="group" aria-label="Preview toolbar styles" hidden>
+ <button aria-label="Previous toolbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+ <output aria-live="polite"></output>
+ <button aria-label="Next toolbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+</div>
 </main>
 <script>
 const towns={"Indio":[33.721,-116.218],"Palm Desert":[33.723,-116.375],"La Quinta":[33.677,-116.303],"Coachella":[33.68,-116.174],"Rancho Mirage":[33.759,-116.422],"Indian Wells":[33.721,-116.343],"Cathedral City":[33.781,-116.465],"Palm Springs":[33.823,-116.546],"Desert Hot Springs":[33.961,-116.502],"Thousand Palms":[33.82,-116.39],"Thermal":[33.641,-116.139]};
@@ -2931,31 +3032,43 @@ function displayTown(){
 // nearest clear patch to each bearing so a pin or label never becomes a target.
 let sunsetAngle=270,sunriseAngle=90,skyFrame=0;
 function scheduleSky(){
- if(!skyFrame)skyFrame=requestAnimationFrame(()=>{skyFrame=0;placeSun()});
+ if(!skyFrame)skyFrame=requestAnimationFrame(()=>{skyFrame=0;layoutLabels()});
 }
-function placeSun(){
- if(!W||!H||drag||raf)return;
- const small=W<=760||H<=550;
+function layoutLabels(){
+ if(!W||!H)return;
+ const small=W<=760||H<460;
  const hw=small?20:28,hh=small?17:24;
- const blocked=[...document.querySelectorAll('#markers .point:not([hidden]),.highway,.spot,#from,h1,.north,#tools,#zoom')].map(el=>el.getBoundingClientRect()).filter(b=>b.right>0&&b.bottom>0&&b.left<W&&b.top<H);
+ // Read all bounds together before moving any label. This runs in the same frame as the map.
+ const measured=Array.from(labels.children,el=>[el,el.getBoundingClientRect()]);
+ const fixed=Array.from(document.querySelectorAll('#from,h1,.north,#tools,#zoom,#compare:not([hidden])'),el=>el.getBoundingClientRect());
+ const blocked=fixed.slice();
+ for(const {el} of items){
+  if(el.hidden)continue;
+  const b=el.getBoundingClientRect();
+  if(b.right>0&&b.bottom>0&&b.left<W&&b.top<H)blocked.push(b);
+ }
+ for(const [el,b] of measured)if(el.className==='spot'||el.className==='highway')blocked.push(b);
  const intersects=(x,y,w,h)=>blocked.some(b=>b.left<x+w+3&&b.right>x-w-3&&b.bottom>y-h-3&&b.top<y+h+3);
  // Keep the names of nearby towns readable along the edges after a pan.
- for(const el of labels.children){
-  if(!el.matches('.city,.mountains,.spot,.highway'))continue;
-  const b=el.getBoundingClientRect(),x=b.left+b.width/2-(el.shift||0),y=b.top+b.height/2-(el.rise||0);
+ for(const [el,b] of measured){
+  const x=b.left+b.width/2-(el.shift||0)*zoom,y=b.top+b.height/2-(el.rise||0)*zoom;
   const dx=el.className==='city'?clamp(x,b.width/2+9,W-b.width/2-9)-x:0;
   const shift=Math.abs(dx)<b.width*.83?dx:0;
-  const inside=x+shift-b.width/2>=0&&x+shift+b.width/2<=W&&y>=0&&y<=H;
+  const inside=x+shift-b.width/2>=0&&x+shift+b.width/2<=W&&y+b.height/2>0&&y-b.height/2<H;
   let adjust=0;
   if(el.className==='city'&&inside){
    for(const dy of [0,6,-6,12,-12,18,-18,24,-24]){
+    if(y+dy<b.height/2+2||y+dy>H-b.height/2-2)continue;
     if(!intersects(x+shift,y+dy,b.width/2-2,b.height/2-2)){adjust=dy;break}
    }
   }
-  const crowded=el.className==='city'&&intersects(x+shift,y+adjust,b.width/2-2,b.height/2-2);
+  const crowded=el.className==='city'
+   ? y+adjust<b.height/2||y+adjust>H-b.height/2||intersects(x+shift,y+adjust,b.width/2-2,b.height/2-2)
+   : b.top<0||b.bottom>H||fixed.some(r=>b.left<r.right&&b.right>r.left&&b.top<r.bottom&&b.bottom>r.top);
   el.style.visibility=inside&&!crowded?'visible':'hidden';
   if(el.className==='city'){
-   el.style.translate=shift/zoom+'px '+adjust/zoom+'px';el.shift=shift;el.rise=adjust;
+   el.shift=shift/zoom;el.rise=adjust/zoom;
+   el.style.translate=el.shift+'px '+el.rise+'px';
   }
   if(inside&&!crowded&&(el.className==='city'||el.className==='mountains'))blocked.push({left:x+shift-b.width/2,right:x+shift+b.width/2,top:y+adjust-b.height/2,bottom:y+adjust+b.height/2});
  }
@@ -3118,7 +3231,7 @@ function search(){
   btn.onclick=()=>{
    stop();dismiss();query.blur();
    if(item.el.hidden){filter='All';filterMap()}
-   target=Math.max(home,zoom);centerPoint(item,target);controls();mapReady();show(item,true);$('#close').focus({preventScroll:true});
+   target=Math.max(home,zoom);centerPoint(item,target);controls();show(item,true);$('#close').focus({preventScroll:true});
   };
   results.append(btn);
  }
@@ -3152,10 +3265,6 @@ function centerPoint(item,z){
  const cx=x/(portrait?390:1260),cy=(y+(portrait?56:0))/(portrait?716:680);
  render(z,W/2-W*cx*z,H/2-mapHeight*cy*z);
 }
-function mapReady(){
- frame.classList.remove('zooming');
- scheduleSky();
-}
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 function render(z,x,y){
  zoom=clamp(z,1,4);
@@ -3164,12 +3273,13 @@ function render(z,x,y){
  scene.style.setProperty('--inverse',1/zoom);
  scene.style.setProperty('--marker',Math.min(48,base*Math.pow(zoom,.44))+'px');
  scene.style.setProperty('--label',Math.min(17,Math.max(W<315?9:10,base*.37)*Math.pow(zoom,.36))+'px');
+ layoutLabels();
 }
 function controls(){
  $('#in').disabled=target>=4;$('#out').disabled=target<=1;
 }
 function stop(){
- cancelAnimationFrame(raf);raf=0;target=zoom;controls();mapReady();
+ cancelAnimationFrame(raf);raf=0;target=zoom;controls();
 }
 function resize(){
  displayTown();
@@ -3185,26 +3295,34 @@ function resize(){
  mapHeight=portrait?Math.min(H,W/.80):H;
  scene.style.height=mapHeight+'px';
  const maxStart=W<370?clamp(W/260,1.25,1.4):1.47;
- home=portrait?clamp(1.12+(H/W-1)*.35,1.06,maxStart):W<920&&H<560?1.18:1;
+ home=portrait?clamp(1.12+(H/W-1)*.35,1.06,maxStart):W<=760&&H<560?1.18:1;
  const factor=portrait?Math.min(W/390,mapHeight/716):Math.min(W/1260,H/680);
  base=clamp(factor*(portrait?38:39),Math.min(26,factor*(portrait?40:47)),46);
  landscape();target=home;
  if(preserve){target=zoom;render(zoom,W/2-cpx*W*zoom,H/2-cpy*mapHeight*zoom)}
  else if(selected)centerPoint(selected,home);
- else render(home,W*(.5-home*(portrait&&W<700 ? .52 : .5)),(H-mapHeight*home)/2);
- controls();updateFilter();mapReady();if(selected)show(selected,true);
+ else{
+  let top=(H-mapHeight*home)/2;
+  // Keep the northernmost pin clear of the wordmark on near-square tablets.
+  if(portrait&&W>=550)top=Math.max(top,$('h1').getBoundingClientRect().bottom+28-mapHeight*home*(positions.puesta[3]+56)/716);
+  render(home,W*(.5-home*(portrait&&W<700 ? .52 : .5)),top);
+ }
+ controls();updateFilter();if(selected)show(selected,true);
+}
+// Wheel bursts retarget the pending frame instead of continually cancelling it.
+let flight;
+function tick(now){
+ const {z,x,y,dx,dy,start}=flight;
+ const f=reduced.matches?1:clamp((now-start)/285,0,1),t=1-(1-f)**3;
+ render(z+(target-z)*t,x+(dx-x)*t,y+(dy-y)*t);
+ raf=f<1?requestAnimationFrame(tick):0;
 }
 function fly(goal,cx=W/2,cy=H/2){
- const z=zoom,x=tx,y=ty;stop();dismiss();hide();target=clamp(goal,1,4);controls();
- const dx=clamp(cx-(cx-x)*target/z,W*(1-target),0),dy=boundY(cy-(cy-y)*target/z,target);
- frame.classList.add('zooming');
- const start=performance.now(),ms=reduced.matches?0:285;
- function tick(now){
-  const f=ms?clamp((now-start)/ms,0,1):1,t=1-(1-f)**3;
-  render(z+(target-z)*t,x+(dx-x)*t,y+(dy-y)*t);
-  raf=f<1?requestAnimationFrame(tick):0;if(!raf)mapReady();
- }
- tick(start);
+ dismiss();hide();target=clamp(goal,1,4);controls();
+ const dx=clamp(cx-(cx-tx)*target/zoom,W*(1-target),0),dy=boundY(cy-(cy-ty)*target/zoom,target);
+ const now=performance.now();
+ flight={z:zoom,x:tx,y:ty,dx,dy,start:raf?Math.max(flight.start,now-16):now};
+ if(!raf)raf=requestAnimationFrame(tick);
 }
 $('#in').onclick=()=>fly(target*1.5);$('#out').onclick=()=>fly(target/1.5);$('#reset').onclick=()=>fly(1);
 frame.addEventListener('wheel',e=>{
@@ -3240,7 +3358,7 @@ frame.onpointermove=e=>{
 frame.onpointerup=frame.onpointercancel=frame.onlostpointercapture=e=>{
  if(!touches.delete(e.pointerId))return;
  if(ignoreClick)suppressHoverUntil=performance.now()+250;
- if(touches.size)startDrag();else{drag=null;frame.classList.remove('pan');mapReady()}
+ if(touches.size)startDrag();else{drag=null;frame.classList.remove('pan')}
 };
 frame.addEventListener('focusin',e=>{
  if(!e.target.matches('.point:focus-visible'))return;
@@ -3261,6 +3379,27 @@ document.addEventListener('keydown',e=>{
   render(zoom,tx+80*((e.key==='ArrowLeft')-(e.key==='ArrowRight')),ty+80*((e.key==='ArrowUp')-(e.key==='ArrowDown')));
  }
 });
+const previewURL=new URL(location.href);
+if(previewURL.searchParams.has('toolbar')){
+ const styles=['Thread','Dune','Ink','Tabs','Legend'],chooser=$('#compare'),tools=$('#tools');
+ let current=Math.max(0,styles.findIndex(name=>name.toLowerCase()===previewURL.searchParams.get('toolbar')));
+ function preview(change){
+  current=(current+change+styles.length)%styles.length;
+  const name=styles[current],legend=name==='Legend';
+  tools.dataset.style=name.toLowerCase();
+  $('#find span').textContent=legend?'Search':'Search places';
+  $('#filters span').hidden=!legend;
+  chooser.querySelector('output').innerHTML='<small>'+(current+1)+' / '+styles.length+'</small>'+name;
+  if(change){
+   previewURL.searchParams.set('toolbar',tools.dataset.style);
+   history.replaceState(null,'',previewURL);
+   hide();dismiss();layoutLabels();
+  }
+ }
+ chooser.hidden=false;
+ chooser.querySelectorAll('button').forEach((button,i)=>button.onclick=()=>preview(i?1:-1));
+ preview(0);
+}
 new ResizeObserver(()=>{if(W!==frame.clientWidth||H!==frame.clientHeight)resize()}).observe(frame);resize();
 
 </script>
