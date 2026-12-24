@@ -6,15 +6,17 @@ An illustrated field guide to car views, tucked-away lounges, desert walks and o
 
 Choose **Driving from** in the opening card. The map starts in Indio and remembers your departure town in this browser. **Outside the valley** leaves the start point to Google Maps and hides the local driving estimate. You can reopen the card from the town name or the filter button.
 
-**Select all** starts with every category. Pick one to narrow the map, then add others or tap again to remove one. **Free only** keeps places with a free activity, sometimes on specific days. Answering **No** to the age question hides lounges and known 21+ activities. Other places may still have age limits for particular shows or sessions. **Discover the Desert** applies your choices. Closing the card discards edits.
+The first tile, **Select all**, starts with every category. Pick one to narrow the map, then add others or tap again to remove one. **Free only** keeps places with a free activity, sometimes on specific days. The 21+ setting starts on **Yes**. Choosing **No** hides lounges and known 21+ activities. Other places may still have age limits for particular shows or sessions. **Discover the Desert** applies your choices. Tap outside the card or press Escape to discard edits.
 
-Use the magnifier to search within your filters by place, city or activity. Tap a pin for travel time, cost, directions and a local tip. Each row in **Sources** shows what the link covers and who published it. Shared links go straight to the place. Drag to pan, pinch or scroll to zoom up to 64×, and use the middle map control to fit the valley. Tap **+** with a place selected to center its neighborhood. Nearby pins spread farther apart as you zoom in. Keyboard controls include +, −, 0, arrow keys and Escape.
+The overview groups matching places by city or area. Tap a name or a number to zoom in. Tap a smaller group to see individual pins. A single result shows its activity icon and opens directly. Use **Fit map** to return to the overview.
+
+Use the magnifier to search within your filters by place, city or activity. Search results open the place directly. Tap a pin for travel time, cost, directions and a local tip. Each row in **Sources** shows what the link covers and who published it. Shared links go straight to the place. Drag to pan, pinch or scroll to zoom up to 64×, and use the middle map control to fit the valley. Tap **+** with a place selected to center its neighborhood. Nearby pins spread farther apart as you zoom in. Keyboard controls include +, −, 0, arrow keys and Escape.
 
 Search **east dates** for date ideas in Indio, La Quinta and Coachella. Limited-run shows include the performance dates on the card.
 
 ## How to read the map
 
-The map compresses the edges of the valley to make room for crowded areas. At a distance, nearby pins spread out for easier selection. Select a pin or zoom in to see a line to its geographic anchor when it sits away from the location. **Directions** opens a driving route from a central point in the selected town. Use the pin icon to open just the destination. Travel times and miles are saved route estimates, excluding live traffic. Parking, weather and road closures can affect the actual trip.
+The map compresses the edges of the valley to make room for crowded areas. Area counts sit beside town names. At closer zoom levels, nearby pins spread out for easier selection. Select a pin or zoom in to see a line to its geographic anchor when it sits away from the location. **Directions** opens a driving route from a central point in the selected town. Use the pin icon to open just the destination. Travel times and miles are saved route estimates, excluding live traffic. Parking, weather and road closures can affect the actual trip.
 
 Phones open on a broad view of the central valley. Cross streets fade in as you zoom closer. Drag in either direction to explore or use the middle zoom control to see the whole valley. Search brings off-screen destinations into view.
 
