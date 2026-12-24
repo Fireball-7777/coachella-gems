@@ -23,13 +23,24 @@ for p in places:
     key = p["id"]
     if "until" in p:
         assert date.fromisoformat(p["until"]).isoformat() == p["until"], key
-    assert p["cat"] in {"Views", "Hidden", "Experiences", "Free", "Walks", "Tennis"}, key
-    assert all(p[field].strip() for field in ("name", "city", "via", "tip", "cost")), key
+    assert p["cat"] in {"Views", "Hidden", "Experiences", "Events", "Walks", "Tennis"}, key
+    assert all(p[field].strip() for field in ("name", "kind", "city", "via", "tip", "cost")), key
+    assert isinstance(p["free"], bool) and isinstance(p.get("age21", False), bool), key
+    if p["free"]:
+        assert "free" in p["cost"].lower(), key
+    if "freeOption" in p:
+        option = p["freeOption"]
+        assert p["free"] and option["cost"].startswith("Free"), key
+        assert all(option[field].strip() for field in ("kind", "via", "tip")), key
+        assert option["sourceIndices"] and all(
+            0 <= i < len(p["sources"]) for i in option["sourceIndices"]
+        ), key
     assert 33.4 <= p["lat"] <= 34.12 and -116.68 <= p["lng"] <= -115.75, key
     assert len(positions[key]) == 4, key
     assert p["sources"], key
-    for label, url in p["sources"]:
-        assert label and urlparse(url).scheme == "https" and urlparse(url).hostname, key
+    for purpose, url, publisher in p["sources"]:
+        assert purpose.strip() and publisher.strip(), key
+        assert urlparse(url).scheme == "https" and urlparse(url).hostname, key
     if p.get("sv"):
         assert "map_action=pano" in p["sv"] and urlparse(p["sv"]).hostname == "www.google.com", key
     assert set(p["drives"]) == set(towns), key

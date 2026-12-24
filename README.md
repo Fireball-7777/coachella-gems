@@ -4,11 +4,11 @@
 
 An illustrated field guide to car views, tucked-away lounges, desert walks and other outings around the Coachella Valley.
 
-Choose **Driving from** to plan a trip from one of 11 towns. The map starts in Indio and remembers your choice in this browser. Tap a pin for travel time, cost, directions and a local tip. Expand **Sources** for venue pages, menus, community posts and access notes.
+Choose **Driving from** in the opening card. The map starts in Indio and remembers your departure town in this browser. **Outside the valley** leaves the start point to Google Maps and hides the local driving estimate. You can reopen the card from the town name or the filter button.
 
-Search by place or city using the magnifier below the compass. Choose a category from the side toolbar or open the filter button on smaller screens. Select the same category again to return to the main picks. Drag to pan, pinch or scroll to zoom, and use the middle map control to fit the valley. Keyboard controls include +, −, 0, arrow keys and Escape.
+**Select all** starts with every category. Pick one to narrow the map, then add others or tap again to remove one. **Free only** keeps places with a free activity, sometimes on specific days. Answering **No** to the age question hides lounges and known 21+ activities. Other places may still have age limits for particular shows or sessions. **Explore** applies your choices. Closing the card discards edits.
 
-**Tennis** is off by default. Choose the tennis ball to see one pin per venue. The pin targets the approach, gate or parking area. Cards explain how to get on court, including guest bookings and lessons. Search for free tennis or night tennis to narrow the results. Searching for golf finds the golf dates in **Experiences**.
+Use the magnifier to search within your filters by place, city or activity. Tap a pin for travel time, cost, directions and a local tip. Each row in **Sources** shows what the link covers and who published it. Shared links go straight to the place. Drag to pan, pinch or scroll to zoom up to 8×, and use the middle map control to fit the valley. Keyboard controls include +, −, 0, arrow keys and Escape.
 
 Search **east dates** for date ideas in Indio, La Quinta and Coachella. Limited-run shows include the performance dates on the card.
 
@@ -35,7 +35,7 @@ Daytime imagery cannot establish the view from a particular seat at night. Check
 
 Add a record to the place data in `index.html`. Give it a unique ID, name, city, category, destination coordinates and optional Street View link. Add the corresponding portrait and landscape positions and geographic anchors. Keep the main view selective. Use Tennis only for a confirmed public court or a documented way for nonmembers to play. Leave out resident-only courts and school facilities without a public program. Use optional tags for search terms that visitors might use.
 
-Keep the cost short and state the unit, such as a drink, group or admission. Describe the last turn or entrance in `via` and put the one thing worth knowing in `tip`. Store caveats in `notes` and direct links in `sources`. Keep any access restriction that changes whether a visitor can go in the visible card. Include the route estimates from each town. Run `python check_places.py` before publishing.
+Use `kind` for a short activity label such as “Viewpoint” or “Night golf”. Set `free` to true only for a free outing and name its conditions in the cost or tip. Flag confirmed 21+ limits with `age21`. Keep other age and access restrictions visible. Include cost units, the last turn or entrance in `via`, a visit tip in `tip` and caveats in `notes`. Each entry in `sources` is a three-item array of purpose, HTTPS link and publisher. Include the route estimates from each town. Run `python check_places.py` before publishing.
 
 For a limited run, set `until` to the last performance date in `YYYY-MM-DD` format. After that day in Pacific time the event disappears from pins, counts, search and direct links.
 
