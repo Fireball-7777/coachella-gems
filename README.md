@@ -6,7 +6,7 @@ An illustrated field guide to car views, tucked-away lounges, desert walks and o
 
 Choose **Driving from** in the opening card. The map starts in Indio and remembers your departure town in this browser. **Outside the valley** leaves the start point to Google Maps and hides the local driving estimate. You can reopen the card from the town name or the filter button.
 
-**Select all** starts with every category. Pick one to narrow the map, then add others or tap again to remove one. **Free only** keeps places with a free activity, sometimes on specific days. Answering **No** to the age question hides lounges and known 21+ activities. Other places may still have age limits for particular shows or sessions. **Explore** applies your choices. Closing the card discards edits.
+**Select all** starts with every category. Pick one to narrow the map, then add others or tap again to remove one. **Free only** keeps places with a free activity, sometimes on specific days. Answering **No** to the age question hides lounges and known 21+ activities. Other places may still have age limits for particular shows or sessions. **Discover the Desert** applies your choices. Closing the card discards edits.
 
 Use the magnifier to search within your filters by place, city or activity. Tap a pin for travel time, cost, directions and a local tip. Each row in **Sources** shows what the link covers and who published it. Shared links go straight to the place. Drag to pan, pinch or scroll to zoom up to 8×, and use the middle map control to fit the valley. Keyboard controls include +, −, 0, arrow keys and Escape.
 
