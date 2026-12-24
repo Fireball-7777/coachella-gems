@@ -10,9 +10,9 @@ Search by place or city using the magnifier below the compass. Choose a category
 
 ## How to read the map
 
-The map compresses the edges of the valley to make room for crowded areas. Short lines connect offset symbols to their geographic anchors. **Directions** opens a driving route from a central point in the selected town. Use the pin icon to open just the destination. Travel times and miles are saved route estimates, excluding live traffic. Parking, weather and road closures can affect the actual trip.
+The map compresses the edges of the valley to make room for crowded areas. At a distance, nearby pins spread out for easier selection. Select a pin or zoom in to see a line to its geographic anchor when it sits away from the location. **Directions** opens a driving route from a central point in the selected town. Use the pin icon to open just the destination. Travel times and miles are saved route estimates, excluding live traffic. Parking, weather and road closures can affect the actual trip.
 
-Phones open on a closer view of the central valley. Drag in either direction to explore or use the middle zoom control to see the whole valley. Search brings off-screen destinations into view.
+Phones open on a broad view of the central valley. Cross streets fade in as you zoom closer. Drag in either direction to explore or use the middle zoom control to see the whole valley. Search brings off-screen destinations into view.
 
 Use the compass to read the elevation bands. The sunrise and sunset marks indicate the directions to look on the eastern and western horizons. Their arrows follow the season for the selected town. The labels shift to avoid covering pins. The calculation assumes a level horizon, so local ridges can change where the sun first or last appears.
 
@@ -22,6 +22,7 @@ Daytime imagery cannot establish the view from a particular seat at night. Check
 
 - United States 3DEP (formerly NED) and global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey. Elevation values are derived from [Mapzen Terrain Tiles on AWS](https://registry.opendata.aws/terrain-tiles/).
 - Selected highway alignments are simplified from [2024 U.S. Census Bureau TIGER/Line California primary and secondary roads](https://www2.census.gov/geo/tiger/TIGER2024/PRISECROADS/tl_2024_06_prisecroads.zip).
+- Selected local roads are simplified from [2025 U.S. Census Bureau TIGER/Line Riverside County roads](https://www2.census.gov/geo/tiger/TIGER2025/ROADS/tl_2025_06065_roads.zip).
 - Place cards link to their individual sources, maps and available Street View panoramas.
 - Driving estimates come from the [OSRM table service](https://project-osrm.org/) using data from [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Each pair gives minutes and miles for a driving route.
 - Sun directions use [NOAA solar calculations](https://gml.noaa.gov/grad/solcalc/solareqns.PDF) and the Pacific calendar date. Bearings are clockwise from true north.
