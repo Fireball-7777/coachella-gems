@@ -131,7 +131,7 @@ function landscape(){
  }
  function place(cls,html,a){const el=document.createElement('div');el.className=cls;el.innerHTML=html;locate(el,a);labels.append(el);return el}
  for(const [n,...a] of [
- ['Desert Hot<br>Springs',251,123,74,110],['Palm Springs',172,390,61,342],['Rancho Mirage',416,297,281,282],['Palm Desert',672,490,239,461],['Indio',948,349,345,466],['La Quinta',805,501,229,510],['Thousand Palms',795,336,318,244],['Thermal',937,568,279,587]])place('city',n,a);
+ ['Desert Hot<br>Springs',251,123,74,110],['Palm Springs',172,390,61,342],['Rancho Mirage',416,297,281,282],['Palm Desert',672,490,239,461],['Indio',948,349,345,466],['La Quinta',805,501,229,510],['Thousand Palms',795,336,318,244],['Thermal',937,568,296,567]])place('city',n,a);
  for(const [n,...a] of [['I-10',390,221,162,194],['111',748,431,277,433],['74',407,587,132,565]])if(n==='I-10'||!portrait)place('highway',n,a);
  for(const [name,...a] of [['6,800 ft',116,515,68,544],['1,300 ft',560,192,238,93],['2,400 ft',857,170,85,435],['4,100 ft',381,538,0,0]]){
   if(portrait&&name==='4,100 ft')continue;
