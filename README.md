@@ -6,7 +6,9 @@ An illustrated field guide to car views, tucked-away lounges, desert walks and o
 
 Choose **Driving from** to plan a trip from one of 11 towns. The map starts in Indio and remembers your choice in this browser. Tap a pin for travel time, cost, directions and a local tip. Expand **Sources** for venue pages, menus, community posts and access notes.
 
-Search by place or city using the magnifier below the compass. Choose a category from the side toolbar or open the filter button on smaller screens. Select the same category again to see all places. Drag to pan, pinch or scroll to zoom, and use the middle map control to fit the valley. Keyboard controls include +, −, 0, arrow keys and Escape.
+Search by place or city using the magnifier below the compass. Choose a category from the side toolbar or open the filter button on smaller screens. Select the same category again to return to the main picks. Drag to pan, pinch or scroll to zoom, and use the middle map control to fit the valley. Keyboard controls include +, −, 0, arrow keys and Escape.
+
+**Tennis** is off by default. Choose the tennis ball to see one pin per venue. The pin targets the approach, gate or parking area. Cards explain how to get on court, including guest bookings and lessons. Search for free tennis or night tennis to narrow the results. Searching for golf finds the golf dates in **Experiences**.
 
 ## How to read the map
 
@@ -29,7 +31,7 @@ Daytime imagery cannot establish the view from a particular seat at night. Check
 
 ## Adding places
 
-Add a record to the place data in `index.html`. Give it a unique ID, name, city, category, destination coordinates and optional Street View link. Add the corresponding portrait and landscape positions and geographic anchors. Use the existing categories for car views, free outings, lounges, experiences and walks.
+Add a record to the place data in `index.html`. Give it a unique ID, name, city, category, destination coordinates and optional Street View link. Add the corresponding portrait and landscape positions and geographic anchors. Keep the main view selective. Use Tennis only for a confirmed public court or a documented way for nonmembers to play. Leave out resident-only courts and school facilities without a public program. Use optional tags for search terms that visitors might use.
 
 Keep the cost short and state the unit, such as a drink, group or admission. Describe the last turn or entrance in `via` and put the one thing worth knowing in `tip`. Store caveats in `notes` and direct links in `sources`. Keep any access restriction that changes whether a visitor can go in the visible card. Include the route estimates from each town. Run `python check_places.py` before publishing.
 

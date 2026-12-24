@@ -20,7 +20,7 @@ assert all(set(m["anchors"]) == ids for m in maps)
 assert next(iter(towns)) == "Indio"
 for p in places:
     key = p["id"]
-    assert p["cat"] in {"Views", "Hidden", "Experiences", "Free", "Walks"}, key
+    assert p["cat"] in {"Views", "Hidden", "Experiences", "Free", "Walks", "Tennis"}, key
     assert all(p[field].strip() for field in ("name", "city", "via", "tip", "cost")), key
     assert 33.4 <= p["lat"] <= 34.12 and -116.68 <= p["lng"] <= -115.75, key
     assert len(positions[key]) == 4, key
