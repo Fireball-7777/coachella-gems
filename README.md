@@ -4,13 +4,15 @@
 
 An illustrated field guide to car views, tucked-away lounges, desert walks and other outings around the Coachella Valley.
 
-Tap a pin for directions, coordinates, sources and practical details. Use the compass to read the elevation key. Search by place or city using the magnifier below the compass. Choose a category from the side toolbar or open the filter button on smaller screens. Select the same category again to see all places. Drag to pan, pinch or scroll to zoom, and use the middle map control to fit the valley. Keyboard controls include +, −, 0, arrow keys and Escape.
+Choose **Driving from** to plan a trip from one of 11 towns. The map starts in Indio and remembers your choice in this browser. Tap a pin for travel time, cost, directions and a local tip. Expand **Sources** for venue pages, menus, community posts and access notes.
+
+Search by place or city using the magnifier below the compass. Choose a category from the side toolbar or open the filter button on smaller screens. Select the same category again to see all places. Drag to pan, pinch or scroll to zoom, and use the middle map control to fit the valley. Keyboard controls include +, −, 0, arrow keys and Escape.
 
 ## How to read the map
 
-The map compresses the edges of the valley to make room for crowded areas. Short lines connect offset symbols to their geographic anchors. Follow the linked coordinates for navigation. Distances are straight-line estimates from city centers.
+The map compresses the edges of the valley to make room for crowded areas. Short lines connect offset symbols to their geographic anchors. **Directions** opens a driving route from a central point in the selected town. Use the pin icon to open just the destination. Travel times and miles are saved route estimates, excluding live traffic. Parking, weather and road closures can affect the actual trip.
 
-Elevation bands use smoothed terrain contours. Spot heights and pin elevations are approximate ground heights, rounded to 100 and 10 feet respectively. A pin for an upstairs lounge still shows ground level.
+Use the compass to read the elevation bands. Tap the sunrise and sunset arrows for today's times and bearings in your selected town. These assume a level horizon. A ridge may delay your first view of the sun or obscure it before sunset.
 
 Daytime imagery cannot establish the view from a particular seat at night. Check posted access, parking restrictions, weather and current venue information before making a trip.
 
@@ -19,6 +21,14 @@ Daytime imagery cannot establish the view from a particular seat at night. Check
 - United States 3DEP (formerly NED) and global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey. Elevation values are derived from [Mapzen Terrain Tiles on AWS](https://registry.opendata.aws/terrain-tiles/).
 - Selected highway alignments are simplified from [2024 U.S. Census Bureau TIGER/Line California primary and secondary roads](https://www2.census.gov/geo/tiger/TIGER2024/PRISECROADS/tl_2024_06_prisecroads.zip).
 - Place cards link to their individual sources, maps and available Street View panoramas.
+- Driving estimates come from the [OSRM table service](https://project-osrm.org/) using data from [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Each pair gives minutes and miles for a driving route.
+- Sun directions use [NOAA solar calculations](https://gml.noaa.gov/grad/solcalc/solareqns.PDF) and the Pacific calendar date. Bearings are clockwise from true north.
+
+## Adding places
+
+Add a record to the place data in `index.html`. Give it a unique ID, name, city, category, destination coordinates and optional Street View link. Add the corresponding portrait and landscape positions and geographic anchors. Use the existing categories for car views, free outings, lounges, experiences and walks.
+
+Keep the cost short and state the unit, such as a drink, group or admission. Describe the last turn or entrance in `via` and put the one thing worth knowing in `tip`. Store caveats in `notes` and direct links in `sources`. Keep any access restriction that changes whether a visitor can go in the visible card. Include the route estimates from each town. Run `python check_places.py` before publishing.
 
 ## Local use
 
